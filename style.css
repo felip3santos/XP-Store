@@ -1,0 +1,368 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: #121212;
+    color: #f2f2f2;
+    line-height: 1.6;
+}
+
+
+/* ===== HEADER ===== */
+header {
+    width: 100%;
+    background: #1b1b1b;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #900C3F;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+/* MENU DESKTOP */
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    color: #f2f2f2;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #900C3F;
+}
+
+/* SEARCH BOX */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #222;
+    border: 1px solid #333;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    width: 150px;
+}
+
+.search-box i {
+    color: #aaa;
+}
+
+/* HAMBURGER */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background: #f2f2f2;
+    border-radius: 4px;
+}
+
+/* NAV MOBILE */
+.nav-mobile {
+    display: none;
+    flex-direction: column;
+    background: #1b1b1b;
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    border-bottom: 2px solid #900C3F;
+    gap: 10px; /* espaçamento entre os botões */
+}
+
+.nav-mobile a {
+    width: 100%;        /* botão ocupa toda a largura */
+    padding: 12px 0;    /* deixa mais bonito */
+    display: block;     /* forçando os botões ficarem um embaixo do outro */
+    color: white;
+    font-size: 18px;
+    background: #222;
+    border-radius: 5px;
+    margin: 0 auto;
+}
+
+.nav-mobile.active {
+    display: flex;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 100px 20px;
+    background: #181818;
+    border-bottom: 2px solid #333;
+}
+
+/* BANNER MAIOR E RESPONSIVO */
+.hero {
+    width: 100%;
+    height: 55vh; /* altura grande no PC para mostrar mais da imagem */
+    min-height: 420px;
+    max-height: 700px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center; /* garante conteúdo central visível */
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #f2f2f2;
+    text-align: center;
+    max-width: 90%;
+}
+
+button {
+    background: linear-gradient(45deg, #ff4d4d, #900C3F);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #ff6b6b, #c70039);
+}
+
+.sec-titulo {
+    text-align: center;
+    font-size: 28px;
+    margin: 40px 0 20px;
+    color: #ff4d4d;
+}
+
+/* ===== GRID DE JOGOS ===== */
+.jogos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 0 20px 40px;
+    justify-items: center;
+}
+
+/* ===== CARD ORIGINAL COM A IMAGEM ACIMA E TEXTO ABAIXO ===== */
+.jogo {
+    background: #1b1b1b;
+    border-radius: 12px;
+    border: 1px solid #333;
+    overflow: hidden;
+    text-align: center;
+    padding: 15px;
+    width: 250px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jogo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 77, 77, 0.4);
+}
+
+/* IMAGEM ESTICADA PARA MOSTRAR TODO O CONTEÚDO */
+.jogo img {
+    width: 100%;
+    height: 260px;
+    object-fit: fill; /* estica verticalmente mas mostra a imagem inteira */
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+/* Títulos e preços abaixo da imagem */
+.jogo h3 {
+    color: #ff4d4d;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.jogo p {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* ===== OFERTAS ===== */
+.ofertas {
+    padding: 20px;
+    text-align: center;
+}
+
+.oferta-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #1b1b1b;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 700px;
+    margin: 0 auto;
+    border: 1px solid #333;
+}
+
+.oferta-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.oferta-card h2 {
+    color: #ff4d4d;
+}
+
+.oferta-card p {
+    color: #f2f2f2;
+}
+
+/* ===== FORMULÁRIO ===== */
+form {
+    max-width: 500px;
+    margin: 0 auto 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form input, form textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #1b1b1b;
+    color: #f2f2f2;
+    font-size: 16px;
+}
+
+/* FOOTER */
+footer {
+    margin-top: auto; /* força o footer para o final da página */
+    padding: 20px;
+    text-align: center;
+    background: #1b1b1b;
+    border-top: 2px solid #900C3F;
+}
+
+.social-icons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+}
+
+.nav-mobile {
+    position: absolute;
+    top: 70px; /* logo abaixo do header */
+    left: 0;
+    width: 100%;
+    background: #1b1b1b;
+    padding: 20px 0;
+    border-bottom: 2px solid #900C3F;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    transform: translateY(-350px);   /* escondido para cima */
+    opacity: 0;
+    pointer-events: none;
+
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.nav-mobile.active {
+    transform: translateY(0); /* desliza para baixo */
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nav-mobile .close-menu {
+    width: 90%;
+    margin: 15px auto 10px;
+    padding: 12px 0;
+    background: #ff4d4d;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-mobile .close-menu:hover {
+    background: #ff6b6b;
+    transform: scale(1.03);
+}
+
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .jogos-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+    .jogos-grid { grid-template-columns: 1fr; }
+}
